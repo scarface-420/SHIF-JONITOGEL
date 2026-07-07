@@ -356,7 +356,7 @@
     </div>
 
     <div class="managerBox">
-      <div class="managerTitle"><h3>Request OFF Full</h3><span>ambil offday per orang sesuai tanggal pilihan</span></div>
+      <div class="managerTitle"><h3>Request OFF Full</h3><span>ambil offday manual, tidak reset saat refresh</span></div>
       <div class="formGrid">
         <div class="full"><label>Nama Staf Request OFF</label><input id="offRequestName" list="staffNameList" placeholder="Ketik nama sesuai data staf"></div>
         <div><label>Tanggal OFF</label><input type="number" id="offRequestDay" min="1" max="31" value="20"></div>
@@ -370,17 +370,19 @@
 
 
     <div class="managerBox">
-      <div class="managerTitle"><h3>Setting Shift Manual Per Orang</h3><span>atur shift staf baru / override jadwal otomatis</span></div>
+      <div class="managerTitle"><h3>Setting Status Manual Per Orang</h3><span>atur PAGI / MALAM / C-M / OC-P per orang</span></div>
       <div class="formGrid">
         <div class="full"><label>Nama Staf</label><input id="manualShiftName" list="staffNameList" placeholder="Ketik nama staf yang ingin diatur"></div>
         <div><label>Mulai Tanggal</label><input type="number" id="manualShiftStartDay" min="1" max="31" value="1"></div>
         <div><label>Sampai Tanggal</label><input type="number" id="manualShiftEndDay" min="1" max="31" value="1"></div>
-        <div><label>Shift Manual</label><select id="manualShiftValue"><option value="PAGI">PAGI</option><option value="MALAM">MALAM</option></select></div>
-        <div><label>Catatan</label><input id="manualShiftNote" placeholder="Contoh: staf baru / bantuan operasional"></div>
+        <div><label>Status Manual</label><select id="manualShiftValue"><option value="PAGI">PAGI</option><option value="MALAM">MALAM</option><option value="CHANGE MALAM">C-M = CHANGE MALAM</option><option value="OFF CHANGE PAGI">OC-P = OFF CHANGE PAGI</option></select></div>
+        <div><label>Catatan</label><input id="manualShiftNote" placeholder="Contoh: staf baru / bantuan operasional / change manual"></div>
       </div>
       <div class="buttonRow">
-        <button onclick="addManualShiftRule()">+ SET SHIFT MANUAL</button>
-        <button class="danger" onclick="clearManualShiftRules()">HAPUS SEMUA SHIFT MANUAL</button>
+        <button onclick="addManualShiftRule()">+ SET STATUS MANUAL</button>
+        <button class="secondary" onclick="addManualShiftRule('CHANGE MALAM')">+ SET C-M</button>
+        <button class="ghost" onclick="addManualShiftRule('OFF CHANGE PAGI')">+ SET OC-P</button>
+        <button class="danger" onclick="clearManualShiftRules()">HAPUS SEMUA STATUS MANUAL</button>
       </div>
     </div>
   </div>
@@ -389,12 +391,14 @@
     <div class="note">
       Format data staf: <b>NAMA | POSISI | SHIFT AWAL</b><br>
       Format cuti: <b>NAMA | TANGGAL MULAI | TANGGAL SELESAI | CATATAN</b><br>
-      Format shift manual: <b>NAMA | TANGGAL MULAI | TANGGAL SELESAI | PAGI/MALAM | CATATAN</b><br>
+      Format status manual: <b>NAMA | TANGGAL MULAI | TANGGAL SELESAI | PAGI/MALAM/CHANGE MALAM/OFF CHANGE PAGI | CATATAN</b><br>
       Format request OFF: <b>NAMA | TANGGAL | CATATAN</b><br>
       Shift tanggal 1 akan otomatis mengikuti hasil akhir bulan sebelumnya dari Bulan Acuan Shift.<br>
       Contoh cuti: <b>DANU UMBARA | 5 | 7 | CUTI TAHUNAN</b><br>
       Contoh request OFF: <b>DANU UMBARA | 20 | REQUEST PRIBADI</b><br>
-      Contoh shift manual staf baru: <b>STAF BARU | 1 | 31 | PAGI | STAF BARU</b><br>
+      Contoh status manual staf baru: <b>STAF BARU | 1 | 31 | PAGI | STAF BARU</b><br>
+      Contoh C-M manual: <b>STAF BARU | 15 | 15 | CHANGE MALAM | CHANGE MANUAL</b><br>
+      Contoh OC-P manual: <b>STAF BARU | 15 | 15 | OFF CHANGE PAGI | CHANGE MANUAL</b><br>
       Data otomatis tersimpan di browser ini, jadi tidak reset saat halaman di-refresh.
     </div>
     <div id="ruleStatus"></div>
@@ -408,8 +412,8 @@
     <label>Data Request OFF Full</label>
     <textarea id="offRequestData" style="min-height:120px;" placeholder="Nama | tanggal | catatan"></textarea>
     <br><br>
-    <label>Data Shift Manual Per Orang</label>
-    <textarea id="manualShiftData" style="min-height:120px;" placeholder="Nama | mulai | selesai | PAGI/MALAM | catatan"></textarea>
+    <label>Data Status Manual Per Orang</label>
+    <textarea id="manualShiftData" style="min-height:120px;" placeholder="Nama | mulai | selesai | PAGI/MALAM/CHANGE MALAM/OFF CHANGE PAGI | catatan"></textarea>
     <br><br>
     <div class="buttonRow">
       <button onclick="generateLuxuryShiftDashboard()">UPDATE DATA & JADWAL</button>
@@ -621,6 +625,14 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
     return role || "LAIN";
   }
   function normalizeShift(text) { return String(text || "").trim().toUpperCase() === "MALAM" ? "MALAM" : "PAGI"; }
+  function normalizeManualStatus(text) {
+    const value = String(text || "").trim().toUpperCase();
+    if (value === "P" || value === "PAGI") return "PAGI";
+    if (value === "M" || value === "MALAM") return "MALAM";
+    if (value === "C-M" || value === "CM" || value === "CHANGE" || value === "CHANGE MALAM") return "CHANGE MALAM";
+    if (value === "OC-P" || value === "OCP" || value === "OFF CHANGE" || value === "OFF CHANGE PAGI") return "OFF CHANGE PAGI";
+    return normalizeShift(value);
+  }
   function daysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
   function safeDayFromOffset(startDay, offset, days) { const usableDays = days - 1; return 1 + ((startDay - 1 + offset) % usableDays); }
   function getNextDate(day, month, year) { const d = new Date(year, month - 1, day + 1); return { day: d.getDate(), month: d.getMonth() + 1, year: d.getFullYear() }; }
@@ -682,8 +694,8 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
         name: parts[0] || "",
         start: parseInt(parts[1], 10),
         end: parseInt(parts[2], 10),
-        shift: normalizeShift(parts[3] || "PAGI"),
-        note: parts[4] || "SHIFT MANUAL"
+        status: normalizeManualStatus(parts[3] || "PAGI"),
+        note: parts[4] || "STATUS MANUAL"
       };
     }).filter(r => r.clean && !isNaN(r.start) && !isNaN(r.end));
   }
@@ -695,7 +707,7 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
     manualRules.forEach(rule => {
       const s = byName.get(rule.clean);
       if (!s) {
-        warnings.push("Shift manual nama tidak ditemukan: " + rule.name);
+        warnings.push("Status manual nama tidak ditemukan: " + rule.name);
         return;
       }
 
@@ -711,8 +723,9 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
       s.manualShiftRules.push({
         start: start,
         end: end,
-        shift: rule.shift,
-        note: rule.note || "SHIFT MANUAL"
+        status: rule.status,
+        shift: rule.status,
+        note: rule.note || "STATUS MANUAL"
       });
     });
   }
@@ -801,7 +814,7 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
 
   function getManualShiftOnDay(staffMember, day) {
     const rule = staffMember.manualShiftRules.find(rule => day >= rule.start && day <= rule.end);
-    return rule ? rule.shift : null;
+    return rule ? (rule.status || rule.shift) : null;
   }
 
   function normalShiftOnDay(staffMember, day) {
@@ -853,6 +866,41 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
       return null;
     }
 
+    function addRequestedOffDay(staffMember, requestedDay, warnings) {
+      const day = Math.max(1, Math.min(days, requestedDay));
+
+      if (day === days) {
+        return { ok: false, reason: "tanggal terakhir bulan tidak boleh OFF FULL" };
+      }
+
+      if (isOnLeave(staffMember, day)) {
+        return { ok: false, reason: "tanggal tersebut sedang CUTI" };
+      }
+
+      if (staffMember.offDays.includes(day)) {
+        return { ok: true, day: day, duplicate: true };
+      }
+
+      if (staffMember.offDays.length >= 2) {
+        return { ok: false, reason: "jatah OFF FULL sudah 2x" };
+      }
+
+      if (getManualShiftOnDay(staffMember, day)) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + day + " menimpa status manual di tanggal tersebut.");
+      }
+
+      if (isNearChangeDay(staffMember, day)) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + day + " dekat dengan jadwal change, tetapi tetap dipasang karena request manual.");
+      }
+
+      if (staffMember.offDays.some(oldDay => Math.abs(day - oldDay) < 5)) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + day + " jaraknya kurang dari 5 hari dari OFF lain, tetapi tetap dipasang karena request manual.");
+      }
+
+      addOffDay(staffMember, day);
+      return { ok: true, day: day };
+    }
+
     const map = new Map();
     staff.forEach(s => map.set(s.clean, s));
     (offRequests || []).forEach(rule => {
@@ -865,20 +913,20 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
         warnings.push("Request OFF " + staffMember.name + " tidak dipakai karena jatah OFF sudah 2x.");
         return;
       }
-      const requestedDay = Math.max(1, Math.min(days - 1, rule.day));
-      const safeDay = findNearestSafeOffDay(staffMember, requestedDay);
-      if (safeDay === null) {
-        warnings.push("Request OFF " + staffMember.name + " tanggal " + requestedDay + " tidak bisa dipasang karena bentrok aturan operasional.");
+      const requestedDay = Math.max(1, Math.min(days, rule.day));
+      const result = addRequestedOffDay(staffMember, requestedDay, warnings);
+      if (!result.ok) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + requestedDay + " tidak bisa dipasang: " + result.reason + ".");
         return;
       }
-      addOffDay(staffMember, safeDay);
-      if (safeDay !== requestedDay) {
-        warnings.push("Request OFF " + staffMember.name + " dari tanggal " + requestedDay + " digeser ke tanggal " + safeDay + " agar tidak bentrok shift/cuti/change.");
+      if (result.duplicate) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + requestedDay + " sudah ada, jadi tidak ditambahkan ulang.");
       }
     });
 
     for (let pass = 0; pass < 2; pass++) {
       staff.forEach((staffMember, index) => {
+        if (staffMember.offDays.length >= 2) return;
         const preferredDay = 1 + ((index * 7 + pass * 16) % (days - 1));
         let bestDay = null, bestScore = 999999;
         for (let maxPerDay of [2, 3, 4]) {
@@ -988,7 +1036,7 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
     if (changeBad.length) warnings.push("Ada staf yang belum dapat change shift karena jumlah role ganjil / cuti panjang: " + changeBad.map(s => s.name).join(", "));
     const lastDayBad = staff.filter(s => { const status = getStatus(s, days); return status === "OFF FULL" || status === "CHANGE MALAM" || status === "OFF CHANGE PAGI"; });
     if (lastDayBad.length) warnings.push("Tanggal akhir bulan masih ada off/change: " + lastDayBad.map(s => s.name).join(", "));
-    const info = `CEK ATURAN:\nTotal staf: ${staff.length} orang\n\nCS LINE: ${roleCounts.CS_LINE || 0} orang\nCS CHAT: ${roleCounts.CS_CHAT || 0} orang\nKAPTEN: ${roleCounts.KAPTEN || 0} orang\nKASIR: ${roleCounts.KASIR || 0} orang\n\nShift tanggal 1 PAGI: ${shiftCounts.PAGI} orang\nShift tanggal 1 MALAM: ${shiftCounts.MALAM} orang\nStaf sedang ada setting cuti: ${cutiStaf.length} orang\nRequest OFF manual: ${offRequests.length} request\nShift manual per orang: ${manualShiftRules.length} setting\n\nAturan aktif:\n- Tombol tambah staf otomatis menambah ke data staf.\n- Tombol cuti otomatis ubah status menjadi CUTI.\n- Tombol request OFF membuat staf bisa ambil OFF FULL pada tanggal pilihan.\n- Tombol shift manual bisa mengatur PAGI/MALAM per orang tanpa harus setting change berpasangan.\n- Shift manual akan override jadwal otomatis pada tanggal yang dipilih.\n- Request OFF dihitung sebagai jatah OFF FULL bulanan.\n- Staf CUTI tidak dipilih untuk OFF FULL di tanggal cuti.\n- Change yang bentrok cuti otomatis digeser.\n- Carry-over shift antar bulan aktif.\n- Jika bulan lalu setelah change staf menjadi MALAM, tanggal 1 bulan ini tetap MALAM.\n- Tanggal terakhir bulan tidak boleh ada OFF FULL / CHANGE.\n- CS CHAT rolling sesama CS CHAT.\n- KASIR rolling sesama KASIR.`;
+    const info = `CEK ATURAN:\nTotal staf: ${staff.length} orang\n\nCS LINE: ${roleCounts.CS_LINE || 0} orang\nCS CHAT: ${roleCounts.CS_CHAT || 0} orang\nKAPTEN: ${roleCounts.KAPTEN || 0} orang\nKASIR: ${roleCounts.KASIR || 0} orang\n\nShift tanggal 1 PAGI: ${shiftCounts.PAGI} orang\nShift tanggal 1 MALAM: ${shiftCounts.MALAM} orang\nStaf sedang ada setting cuti: ${cutiStaf.length} orang\nRequest OFF manual: ${offRequests.length} request\nStatus manual per orang: ${manualShiftRules.length} setting\n\nAturan aktif:\n- Tombol tambah staf otomatis menambah ke data staf.\n- Tombol cuti otomatis ubah status menjadi CUTI.\n- Tombol request OFF membuat staf bisa ambil OFF FULL pada tanggal pilihan.\n- Tombol shift manual bisa mengatur PAGI/MALAM per orang tanpa harus setting change berpasangan.\n- Shift manual akan override jadwal otomatis pada tanggal yang dipilih.\n- Request OFF dihitung sebagai jatah OFF FULL bulanan.\n- Staf CUTI tidak dipilih untuk OFF FULL di tanggal cuti.\n- Change yang bentrok cuti otomatis digeser.\n- Carry-over shift antar bulan aktif.\n- Jika bulan lalu setelah change staf menjadi MALAM, tanggal 1 bulan ini tetap MALAM.\n- Tanggal terakhir bulan tidak boleh ada OFF FULL / CHANGE.\n- CS CHAT rolling sesama CS CHAT.\n- KASIR rolling sesama KASIR.`;
     const box = document.getElementById("ruleStatus");
     if (warnings.length) { box.className = "warningBox"; box.textContent = info + "\n\nPERINGATAN:\n- " + warnings.join("\n- "); }
     else { box.className = "okBox"; box.textContent = info + "\n\nStatus: aman."; }
@@ -1040,15 +1088,15 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
     alert("Cuti berhasil ditambahkan.");
   };
 
-  window.addManualShiftRule = function () {
+  window.addManualShiftRule = function (forcedStatus) {
     const name = cleanName(document.getElementById("manualShiftName").value);
     let start = parseInt(document.getElementById("manualShiftStartDay").value, 10);
     let end = parseInt(document.getElementById("manualShiftEndDay").value, 10);
-    const shift = document.getElementById("manualShiftValue").value;
-    const note = document.getElementById("manualShiftNote").value.trim() || "SHIFT MANUAL";
+    const status = forcedStatus || document.getElementById("manualShiftValue").value;
+    const note = document.getElementById("manualShiftNote").value.trim() || "STATUS MANUAL";
 
     if (!name || isNaN(start) || isNaN(end)) {
-      alert("Isi nama staf, tanggal mulai, tanggal selesai, dan shift manual.");
+      alert("Isi nama staf, tanggal mulai, tanggal selesai, dan status manual.");
       return;
     }
 
@@ -1059,17 +1107,17 @@ AGUNG PRASETIO SETIAWAN | KASIR | MALAM
     }
 
     const textarea = document.getElementById("manualShiftData");
-    textarea.value = (textarea.value.trim() ? textarea.value.trim() + "\n" : "") + name + " | " + start + " | " + end + " | " + shift + " | " + note;
+    textarea.value = (textarea.value.trim() ? textarea.value.trim() + "\n" : "") + name + " | " + start + " | " + end + " | " + normalizeManualStatus(status) + " | " + note;
 
     document.getElementById("manualShiftName").value = "";
     document.getElementById("manualShiftNote").value = "";
 
     generateLuxuryShiftDashboard();
-    alert("Shift manual berhasil ditambahkan.");
+    alert("Status manual berhasil ditambahkan.");
   };
 
   window.clearManualShiftRules = function () {
-    if (!confirm("Hapus semua data shift manual per orang?")) return;
+    if (!confirm("Hapus semua data status manual per orang?")) return;
     document.getElementById("manualShiftData").value = "";
     generateLuxuryShiftDashboard();
   };
