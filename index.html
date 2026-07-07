@@ -1,0 +1,1160 @@
+<div id="luxuryShiftDashboard">
+  <style>
+    #luxuryShiftDashboard {
+      --bg-1: #06131f;
+      --bg-2: #0b1f33;
+      --card: rgba(15, 23, 42, 0.92);
+      --card-2: rgba(17, 24, 39, 0.96);
+      --text: #e5eefb;
+      --muted: #9fb3c8;
+      --accent: #f59e0b;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(245,158,11,0.08), transparent 36%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      padding: 18px;
+      border-radius: 24px;
+      overflow-x: auto;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    #luxuryShiftDashboard * { box-sizing: border-box; }
+
+
+
+    #luxuryShiftDashboard .logoBar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 18px 16px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at center, rgba(245,158,11,0.16), transparent 55%),
+        linear-gradient(135deg, rgba(15,23,42,0.94), rgba(2,6,23,0.92));
+      border: 1px solid rgba(245,158,11,0.22);
+      box-shadow: var(--shadow);
+    }
+
+    #luxuryShiftDashboard .logoBar img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+    }
+
+    #luxuryShiftDashboard .topHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95));
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    #luxuryShiftDashboard h2, #luxuryShiftDashboard h3 { margin: 0; }
+    #luxuryShiftDashboard .titleWrap h2 { font-size: 24px; color: #fff; letter-spacing: 0.3px; }
+    #luxuryShiftDashboard .titleWrap p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    #luxuryShiftDashboard .headerBadge {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(245,158,11,0.28);
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    #luxuryShiftDashboard .controlBox,
+    #luxuryShiftDashboard .managerBox,
+    #luxuryShiftDashboard .staffInputBox,
+    #luxuryShiftDashboard .tableWrap,
+    #luxuryShiftDashboard .summaryCard,
+    #luxuryShiftDashboard .leftAnnouncement {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+    }
+
+    #luxuryShiftDashboard .controlBox {
+      padding: 14px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    #luxuryShiftDashboard label {
+      font-size: 12px;
+      display: block;
+      margin-bottom: 6px;
+      color: #cdd9e7;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    #luxuryShiftDashboard input,
+    #luxuryShiftDashboard select,
+    #luxuryShiftDashboard textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 12px;
+      font-size: 13px;
+      background: rgba(2,6,23,0.72);
+      color: #fff;
+      outline: none;
+    }
+
+    #luxuryShiftDashboard input:focus,
+    #luxuryShiftDashboard select:focus,
+    #luxuryShiftDashboard textarea:focus {
+      border-color: rgba(56,189,248,0.55);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
+    }
+
+    #luxuryShiftDashboard textarea { min-height: 220px; font-family: Arial, sans-serif; }
+
+    #luxuryShiftDashboard button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #04110a;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(34,197,94,0.22);
+    }
+
+    #luxuryShiftDashboard button.secondary { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #042033; }
+    #luxuryShiftDashboard button.ghost { background: linear-gradient(135deg, #f59e0b, #f97316); color: #261400; }
+    #luxuryShiftDashboard button.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+
+    #luxuryShiftDashboard .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    #luxuryShiftDashboard .legend span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    #luxuryShiftDashboard .mainLayout {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      min-width: 1950px;
+    }
+
+    #luxuryShiftDashboard .leftPanel { width: 430px; flex: 0 0 430px; display: flex; flex-direction: column; gap: 12px; }
+    #luxuryShiftDashboard .leftDate {
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(245,158,11,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    #luxuryShiftDashboard .leftAnnouncement {
+      background: linear-gradient(180deg, rgba(22,101,52,0.94), rgba(20,83,45,0.92));
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    #luxuryShiftDashboard .announceTitle { text-align: center; font-size: 14px; font-weight: bold; color: #f8fafc; margin-bottom: 14px; letter-spacing: 0.6px; }
+    #luxuryShiftDashboard .announceSection { margin-bottom: 16px; }
+    #luxuryShiftDashboard .announceSection:last-child { margin-bottom: 0; }
+    #luxuryShiftDashboard .announceLabel { font-size: 12px; font-weight: bold; color: #d1fae5; margin-bottom: 8px; letter-spacing: 0.4px; text-transform: uppercase; }
+    #luxuryShiftDashboard .announceList { font-size: 13px; line-height: 1.7; color: #fff; padding-left: 18px; }
+
+    #luxuryShiftDashboard .summaryGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #luxuryShiftDashboard .summaryCard { background: var(--card-2); border-radius: 18px; padding: 14px; }
+    #luxuryShiftDashboard .summaryCard small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+    #luxuryShiftDashboard .summaryCard b { display: block; color: #fff; font-size: 22px; line-height: 1; }
+    #luxuryShiftDashboard .summaryCard.full { grid-column: 1 / -1; }
+    #luxuryShiftDashboard .actionRow { display: flex; gap: 10px; }
+
+    #luxuryShiftDashboard .tableWrap { flex: 1; border-radius: 22px; overflow: hidden; }
+    #luxuryShiftDashboard .tableTopBar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(2,6,23,0.35); }
+    #luxuryShiftDashboard .tableTopBar h3 { font-size: 16px; color: #fff; }
+    #luxuryShiftDashboard .tableTopBar p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    #luxuryShiftDashboard .tableScroller { overflow: auto; max-height: 850px; background: linear-gradient(180deg, rgba(2,6,23,0.4), rgba(2,6,23,0.15)); }
+
+    #luxuryShiftDashboard table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1500px; font-size: 10px; table-layout: fixed; color: #fff; }
+    #luxuryShiftDashboard th, #luxuryShiftDashboard td { border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; height: 30px; padding: 4px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #luxuryShiftDashboard thead th { position: sticky; top: 0; z-index: 8; background: #142235; color: #f8fafc; }
+    #luxuryShiftDashboard .topTitle { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(59,130,246,0.12)); color: #fff; height: 42px; font-size: 12px; letter-spacing: 0.4px; }
+    #luxuryShiftDashboard .roleCol { width: 78px; min-width: 78px; position: sticky; left: 0; z-index: 7; background: #0f1a2d; color: #d9e8f7; }
+    #luxuryShiftDashboard .nameCol { width: 186px; min-width: 186px; position: sticky; left: 78px; z-index: 7; background: #111d31; color: #fff; text-align: left; padding-left: 12px; }
+    #luxuryShiftDashboard thead .roleCol, #luxuryShiftDashboard thead .nameCol { z-index: 10; background: #142235; }
+    #luxuryShiftDashboard .dateCol { width: 74px; background: #142235; color: #d9e8f7; }
+    #luxuryShiftDashboard .groupRow td { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(56,189,248,0.12)); color: #fff; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; padding: 10px 12px; text-align: left; font-weight: bold; }
+    #luxuryShiftDashboard .cell { color: #fff; font-size: 10px; letter-spacing: 0.2px; }
+    #luxuryShiftDashboard .PAGI { background: #0ea5e9; color: #fff; }
+    #luxuryShiftDashboard .MALAM { background: #0b1120; color: #f8fafc; }
+    #luxuryShiftDashboard .OFFFULL { background: #dc2626; color: #fff7ed; }
+    #luxuryShiftDashboard .CHANGEMALAM { background: #16a34a; color: #f0fdf4; }
+    #luxuryShiftDashboard .OFFCHANGEPAGI { background: #7c3aed; color: #f5f3ff; }
+    #luxuryShiftDashboard .CUTI { background: #eab308; color: #111827; }
+    #luxuryShiftDashboard .selectedCol { box-shadow: inset 0 0 0 2px rgba(245,158,11,0.92); position: relative; z-index: 4; }
+    #luxuryShiftDashboard .selectedHead { background: #1d3557 !important; color: #fff; box-shadow: inset 0 0 0 2px rgba(245,158,11,0.92); }
+
+    #luxuryShiftDashboard .managerGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    #luxuryShiftDashboard .managerBox { border-radius: 20px; padding: 16px; }
+    #luxuryShiftDashboard .managerTitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    #luxuryShiftDashboard .managerTitle h3 { font-size: 16px; color: #fff; }
+    #luxuryShiftDashboard .managerTitle span { color: var(--muted); font-size: 12px; }
+    #luxuryShiftDashboard .formGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    #luxuryShiftDashboard .formGrid .full { grid-column: 1 / -1; }
+    #luxuryShiftDashboard .buttonRow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+    #luxuryShiftDashboard .staffInputBox { margin-top: 14px; border-radius: 20px; padding: 16px; }
+    #luxuryShiftDashboard .note { font-size: 12px; line-height: 1.6; color: var(--muted); margin-bottom: 10px; }
+    #luxuryShiftDashboard .okBox, #luxuryShiftDashboard .warningBox { margin-top: 12px; padding: 12px 14px; border-radius: 16px; font-size: 12px; line-height: 1.6; white-space: pre-line; border: 1px solid rgba(255,255,255,0.06); }
+    #luxuryShiftDashboard .okBox { background: rgba(6, 95, 70, 0.28); color: #d1fae5; }
+    #luxuryShiftDashboard .warningBox { background: rgba(120, 53, 15, 0.32); color: #fde68a; }
+
+    @media (max-width: 900px) {
+      #luxuryShiftDashboard .controlBox, #luxuryShiftDashboard .managerGrid, #luxuryShiftDashboard .formGrid { grid-template-columns: 1fr; }
+      #luxuryShiftDashboard .mainLayout { min-width: 1450px; }
+      #luxuryShiftDashboard .topHeader { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+
+
+  <div class="logoBar">
+    <img src="https://demigod-assets.sgp1.cdn.digitaloceanspaces.com/lpassets/jonitogel/jonitogel.webp" alt="Jonitogel Logo">
+  </div>
+
+  <div class="topHeader">
+    <div class="titleWrap">
+      <h2>SHIFT JONITOGEL</h2>
+          </div>
+    <div class="headerBadge">KARYA NYATA BUKAN HANYA KATA-KATA</div>
+  </div>
+
+  <div class="controlBox">
+    <div>
+      <label>Bulan Launching</label>
+      <select id="sdMonth">
+        <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option>
+        <option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8" selected>Agustus</option>
+        <option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+      </select>
+    </div>
+    <div><label>Tahun</label><input type="number" id="sdYear" value="2026"></div>
+    <div><label>Bulan Acuan Shift</label><select id="sdBaseMonth"><option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Jul</option><option value="8" selected>Ags</option><option value="9">Sep</option><option value="10">Okt</option><option value="11">Nov</option><option value="12">Des</option></select></div>
+    <div><label>Tahun Acuan</label><input type="number" id="sdBaseYear" value="2026"></div>
+    <div><label>Tanggal Panel Kiri</label><input type="number" id="sdSelectedDay" value="1" min="1" max="31"></div>
+    <div><label>Mulai Change Shift</label><input type="number" id="sdStartDay" value="14" min="1" max="31"></div>
+    <div>
+      <label>Filter Posisi</label>
+      <select id="sdRoleFilter">
+        <option value="ALL">Semua Posisi</option><option value="CS_LINE">CS LINE</option><option value="CS_CHAT">CS CHAT</option>
+        <option value="KAPTEN">KAPTEN</option><option value="KASIR">KASIR</option>
+      </select>
+    </div>
+    <div><button onclick="generateLuxuryShiftDashboard()">GENERATE SHIFT</button></div>
+  </div>
+
+  <div class="legend">
+    <span style="background:#0ea5e9;color:#fff;">P = PAGI</span>
+    <span style="background:#0b1120;color:#fff;">M = MALAM</span>
+    <span style="background:#16a34a;color:#fff;">C-M = CHANGE MALAM</span>
+    <span style="background:#7c3aed;color:#fff;">OC-P = OFF CHANGE PAGI</span>
+    <span style="background:#dc2626;color:#fff;">OFF = OFF FULL</span>
+    <span style="background:#eab308;color:#111827;">C = CUTI</span>
+  </div>
+
+  <div class="mainLayout">
+    <div class="leftPanel">
+      <div class="leftDate" id="leftDateTitle">1 Ags 2026</div>
+      <div class="leftAnnouncement">
+        <div class="announceTitle" id="announceMainTitle">SHIFT TANGGAL 1 AGUSTUS 2026</div>
+        <div class="announceSection"><div class="announceLabel">Pagi ke Malam</div><ul class="announceList" id="listPagiMalam"></ul></div>
+        <div class="announceSection"><div class="announceLabel" id="labelMalamPagi">Malam Off ke Pagi</div><ul class="announceList" id="listMalamPagi"></ul></div>
+        <div class="announceSection"><div class="announceLabel" id="labelOffFull">Off Full</div><ul class="announceList" id="listOffFull"></ul></div>
+        <div class="announceSection"><div class="announceLabel" id="labelCuti">Cuti / Tidak Masuk</div><ul class="announceList" id="listCuti"></ul></div>
+      </div>
+      <div class="summaryGrid">
+        <div class="summaryCard"><small>Total Staf</small><b id="sumTotal">36</b></div>
+        <div class="summaryCard"><small>Total Aktif</small><b id="sumAktif">34</b></div>
+        <div class="summaryCard"><small>Shift Pagi</small><b id="sumPagi">18</b></div>
+        <div class="summaryCard"><small>Shift Malam</small><b id="sumMalam">18</b></div>
+        <div class="summaryCard"><small>Change Malam</small><b id="sumChangeM">0</b></div>
+        <div class="summaryCard"><small>Off Change Pagi</small><b id="sumOffChangeP">0</b></div>
+        <div class="summaryCard"><small>Off Full</small><b id="sumOffFull">0</b></div>
+        <div class="summaryCard"><small>Cuti</small><b id="sumCuti">0</b></div>
+      </div>
+      <div class="actionRow">
+        <button class="secondary" onclick="copyLeftShiftText()">COPY FORMAT LALU SHARE</button>
+        <button class="ghost" onclick="generateLuxuryShiftDashboard()">REFRESH</button>
+      </div>
+      <div id="copyHolder" style="display:none;"></div>
+    </div>
+
+    <div class="tableWrap">
+      <div class="tableTopBar">
+        <div><h3>Jadwal Shift Bulanan</h3><p>Ketika shif sudah di bagi , maka tidak perbolehkan lagi melakukan request apapun!!!</p></div>
+      </div>
+      <div class="tableScroller"><table id="shiftTable"></table></div>
+    </div>
+  </div>
+
+  <div class="managerGrid">
+    <div class="managerBox">
+      <div class="managerTitle"><h3>Tambah / Hapus Staf</h3><span>otomatis masuk ke data staf</span></div>
+      <div class="formGrid">
+        <div class="full"><label>Nama Staf Baru</label><input id="newStaffName" placeholder="Contoh: BUDI BARU"></div>
+        <div><label>Posisi</label><select id="newStaffRole"><option value="CS_LINE">CS LINE</option><option value="CS_CHAT">CS CHAT</option><option value="KAPTEN">KAPTEN</option><option value="KASIR">KASIR</option></select></div>
+        <div><label>Shift Awal</label><select id="newStaffShift"><option value="PAGI">PAGI</option><option value="MALAM">MALAM</option></select></div>
+      </div>
+      <div class="buttonRow">
+        <button onclick="addNewStaff()">+ TAMBAH STAF</button>
+        <button class="danger" onclick="removeStaffByName()">HAPUS NAMA INI</button>
+      </div>
+    </div>
+
+    <div class="managerBox">
+      <div class="managerTitle"><h3>Setting Cuti Staf</h3><span>status tabel otomatis jadi CUTI</span></div>
+      <div class="formGrid">
+        <div class="full"><label>Nama Staf Cuti</label><input id="leaveStaffName" list="staffNameList" placeholder="Ketik nama sesuai data staf"></div>
+        <div><label>Mulai Tanggal</label><input type="number" id="leaveStartDay" min="1" max="31" value="1"></div>
+        <div><label>Sampai Tanggal</label><input type="number" id="leaveEndDay" min="1" max="31" value="1"></div>
+        <div class="full"><label>Catatan Cuti</label><input id="leaveNote" placeholder="Contoh: cuti tahunan / izin / sakit"></div>
+      </div>
+      <div class="buttonRow">
+        <button onclick="addLeaveRule()">+ TAMBAH CUTI</button>
+        <button class="danger" onclick="clearLeaveRules()">HAPUS SEMUA CUTI</button>
+      </div>
+    </div>
+
+    <div class="managerBox">
+      <div class="managerTitle"><h3>Request OFF Full</h3><span>ambil offday per orang sesuai tanggal pilihan</span></div>
+      <div class="formGrid">
+        <div class="full"><label>Nama Staf Request OFF</label><input id="offRequestName" list="staffNameList" placeholder="Ketik nama sesuai data staf"></div>
+        <div><label>Tanggal OFF</label><input type="number" id="offRequestDay" min="1" max="31" value="20"></div>
+        <div><label>Catatan</label><input id="offRequestNote" placeholder="Contoh: request pribadi / tukar off"></div>
+      </div>
+      <div class="buttonRow">
+        <button onclick="addOffRequestRule()">+ AMBIL OFFDAY</button>
+        <button class="danger" onclick="clearOffRequestRules()">HAPUS SEMUA REQUEST OFF</button>
+      </div>
+    </div>
+
+
+    <div class="managerBox">
+      <div class="managerTitle"><h3>Setting Shift Manual Per Orang</h3><span>atur shift staf baru / override jadwal otomatis</span></div>
+      <div class="formGrid">
+        <div class="full"><label>Nama Staf</label><input id="manualShiftName" list="staffNameList" placeholder="Ketik nama staf yang ingin diatur"></div>
+        <div><label>Mulai Tanggal</label><input type="number" id="manualShiftStartDay" min="1" max="31" value="1"></div>
+        <div><label>Sampai Tanggal</label><input type="number" id="manualShiftEndDay" min="1" max="31" value="1"></div>
+        <div><label>Shift Manual</label><select id="manualShiftValue"><option value="PAGI">PAGI</option><option value="MALAM">MALAM</option></select></div>
+        <div><label>Catatan</label><input id="manualShiftNote" placeholder="Contoh: staf baru / bantuan operasional"></div>
+      </div>
+      <div class="buttonRow">
+        <button onclick="addManualShiftRule()">+ SET SHIFT MANUAL</button>
+        <button class="danger" onclick="clearManualShiftRules()">HAPUS SEMUA SHIFT MANUAL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="staffInputBox">
+    <div class="note">
+      Format data staf: <b>NAMA | POSISI | SHIFT AWAL</b><br>
+      Format cuti: <b>NAMA | TANGGAL MULAI | TANGGAL SELESAI | CATATAN</b><br>
+      Format shift manual: <b>NAMA | TANGGAL MULAI | TANGGAL SELESAI | PAGI/MALAM | CATATAN</b><br>
+      Format request OFF: <b>NAMA | TANGGAL | CATATAN</b><br>
+      Shift tanggal 1 akan otomatis mengikuti hasil akhir bulan sebelumnya dari Bulan Acuan Shift.<br>
+      Contoh cuti: <b>DANU UMBARA | 5 | 7 | CUTI TAHUNAN</b><br>
+      Contoh request OFF: <b>DANU UMBARA | 20 | REQUEST PRIBADI</b><br>
+      Contoh shift manual staf baru: <b>STAF BARU | 1 | 31 | PAGI | STAF BARU</b><br>
+      Data otomatis tersimpan di browser ini, jadi tidak reset saat halaman di-refresh.
+    </div>
+    <div id="ruleStatus"></div>
+    <br>
+    <label>Data Staf</label>
+    <textarea id="staffData"></textarea>
+    <br><br>
+    <label>Data Cuti / Izin</label>
+    <textarea id="leaveData" style="min-height:120px;" placeholder="Nama | mulai | selesai | catatan"></textarea>
+    <br><br>
+    <label>Data Request OFF Full</label>
+    <textarea id="offRequestData" style="min-height:120px;" placeholder="Nama | tanggal | catatan"></textarea>
+    <br><br>
+    <label>Data Shift Manual Per Orang</label>
+    <textarea id="manualShiftData" style="min-height:120px;" placeholder="Nama | mulai | selesai | PAGI/MALAM | catatan"></textarea>
+    <br><br>
+    <div class="buttonRow">
+      <button onclick="generateLuxuryShiftDashboard()">UPDATE DATA & JADWAL</button>
+      <button class="danger" onclick="resetSavedDashboardData()">RESET DATA TERSIMPAN</button>
+    </div>
+  </div>
+
+  <datalist id="staffNameList"></datalist>
+</div>
+
+<script>
+(function () {
+  const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  const monthShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+  const roleDisplay = { CS_LINE: "CS LINE", CS_CHAT: "CS CHAT", KAPTEN: "KAPTEN", KASIR: "KASIR", LAIN: "LAIN" };
+  const statusAbbr = { "PAGI": "P", "MALAM": "M", "CHANGE MALAM": "C-M", "OFF CHANGE PAGI": "OC-P", "OFF FULL": "OFF", "CUTI": "C" };
+
+  function invertShift(shift) {
+    return shift === "PAGI" ? "MALAM" : "PAGI";
+  }
+
+  function monthIndex(year, month) {
+    return year * 12 + month;
+  }
+
+  function getMonthStartShift(staffMember, month, year, baseMonth, baseYear) {
+    const diff = monthIndex(year, month) - monthIndex(baseYear, baseMonth);
+    if (diff <= 0) return staffMember.baseShift;
+    return diff % 2 === 1 ? invertShift(staffMember.baseShift) : staffMember.baseShift;
+  }
+
+  function setMonthStartShifts(staff, month, year, baseMonth, baseYear, warnings) {
+    staff.forEach(s => {
+      s.monthStartShift = getMonthStartShift(s, month, year, baseMonth, baseYear);
+    });
+
+    if (monthIndex(year, month) > monthIndex(baseYear, baseMonth)) {
+      warnings.push(
+        "Carry-over aktif: shift tanggal 1 bulan ini mengikuti hasil akhir bulan sebelumnya, bukan balik ke shift awal data."
+      );
+    }
+  }
+
+  const defaultStaff = `
+FERY ISNAN PANE | CS_LINE | PAGI
+MUHAMMAD FADLY JULIANSYAH | CS_LINE | PAGI
+BINSAR RIZKY SYABAN | CS_LINE | MALAM
+TYPE SULTAN LUBIS | CS_LINE | MALAM
+
+SURES | CS_CHAT | PAGI
+ARI ANDIKA | CS_CHAT | MALAM
+DANU UMBARA | CS_CHAT | PAGI
+DAVID | CS_CHAT | MALAM
+ASEP HARDIAN ZAHMAN | CS_CHAT | PAGI
+MUHAMMAD FAHMI ELFAROQI | CS_CHAT | MALAM
+JOSUA SIMANJUNTAK | CS_CHAT | PAGI
+MUHAMMAD FIQRI TANJUNG | CS_CHAT | MALAM
+MICHAEL | CS_CHAT | PAGI
+GHEA GEMANDA SANTOSO PUTRI | CS_CHAT | MALAM
+NAHDIYAH HIDAYANI TANJUNG | CS_CHAT | PAGI
+SELI ASHFITRI | CS_CHAT | MALAM
+CALVIN SANDIKA HARAHAP | CS_CHAT | PAGI
+FEZY ROSELLY | CS_CHAT | MALAM
+RICO HARTANTO | CS_CHAT | MALAM
+
+APRINDA HAMID MULYADI | KAPTEN | PAGI
+FERDIANSYAH HIDAYAD | KAPTEN | PAGI
+DAL TRIONO | KAPTEN | MALAM
+KELVIN | KAPTEN | MALAM
+
+RAJUNA SEMBIRING | KASIR | PAGI
+ALDI FIANTEA | KASIR | PAGI
+ABDUR RASYID | KASIR | MALAM
+AGUSTINA NADEAK | KASIR | PAGI
+BUDI SYAHPUTRA SIREGAR | KASIR | MALAM
+ARWANA BAGUS SUHARTA SINAGA | KASIR | PAGI
+FIONA GUNAWAN | KASIR | MALAM
+FIRMAN FRANCISKUS PURBA | KASIR | PAGI
+MHD FAUZI LUBIS | KASIR | MALAM
+KEVIN MANURUNG | KASIR | PAGI
+NOVI | KASIR | MALAM
+NOPRIJADI | KASIR | PAGI
+AGUNG PRASETIO SETIAWAN | KASIR | MALAM
+`.trim();
+
+  const STORAGE_KEY = "JT_SHIFT_DASHBOARD_SAVE_V2";
+
+  function storageAvailable() {
+    try {
+      const testKey = STORAGE_KEY + "_TEST";
+      localStorage.setItem(testKey, "1");
+      localStorage.removeItem(testKey);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getSavedDashboardData() {
+    if (!storageAvailable()) return {};
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveDashboardData() {
+    if (!storageAvailable()) return;
+
+    const ids = [
+      "staffData",
+      "leaveData",
+      "offRequestData",
+      "manualShiftData",
+      "sdMonth",
+      "sdYear",
+      "sdBaseMonth",
+      "sdBaseYear",
+      "sdSelectedDay",
+      "sdStartDay",
+      "sdRoleFilter"
+    ];
+
+    const data = {};
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[id] = el.value;
+    });
+
+    data.savedAt = new Date().toISOString();
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function loadDashboardData() {
+    const saved = getSavedDashboardData();
+
+    const staffData = document.getElementById("staffData");
+    if (staffData) staffData.value = saved.staffData || defaultStaff;
+
+    const ids = [
+      "leaveData",
+      "offRequestData",
+      "manualShiftData",
+      "sdMonth",
+      "sdYear",
+      "sdBaseMonth",
+      "sdBaseYear",
+      "sdSelectedDay",
+      "sdStartDay",
+      "sdRoleFilter"
+    ];
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && saved[id] !== undefined && saved[id] !== null) {
+        el.value = saved[id];
+      }
+    });
+  }
+
+  function attachAutoSaveListeners() {
+    const ids = [
+      "staffData",
+      "leaveData",
+      "offRequestData",
+      "manualShiftData",
+      "sdMonth",
+      "sdYear",
+      "sdBaseMonth",
+      "sdBaseYear",
+      "sdSelectedDay",
+      "sdStartDay",
+      "sdRoleFilter"
+    ];
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      el.addEventListener("input", saveDashboardData);
+      el.addEventListener("change", saveDashboardData);
+    });
+  }
+
+  window.resetSavedDashboardData = function () {
+    if (!confirm("Yakin mau hapus semua data tersimpan dan balik ke data awal?")) return;
+
+    if (storageAvailable()) {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    location.reload();
+  };
+
+  loadDashboardData();
+  attachAutoSaveListeners();
+
+  function cleanName(text) { return String(text || "").trim().replace(/\s+/g, " ").toUpperCase(); }
+  function escapeHtml(text) { return String(text).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m])); }
+  function normalizeRole(text) {
+    let role = String(text || "").trim().toUpperCase();
+    if (role === "CS LINE") role = "CS_LINE";
+    if (role === "CS CHAT") role = "CS_CHAT";
+    if (role === "KKS") role = "KAPTEN";
+    if (role === "KS") role = "KASIR";
+    return role || "LAIN";
+  }
+  function normalizeShift(text) { return String(text || "").trim().toUpperCase() === "MALAM" ? "MALAM" : "PAGI"; }
+  function daysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
+  function safeDayFromOffset(startDay, offset, days) { const usableDays = days - 1; return 1 + ((startDay - 1 + offset) % usableDays); }
+  function getNextDate(day, month, year) { const d = new Date(year, month - 1, day + 1); return { day: d.getDate(), month: d.getMonth() + 1, year: d.getFullYear() }; }
+  function formatFullDate(day, month, year) { return day + "\n" + monthNames[month - 1] + "\n" + year; }
+
+  function parseStaff() {
+    const raw = document.getElementById("staffData").value;
+    return raw.split("\n").map(line => line.trim()).filter(Boolean).map((line, index) => {
+      const parts = line.split("|").map(x => x.trim());
+      return {
+        id: index + 1,
+        name: parts[0] || "STAF " + (index + 1),
+        clean: cleanName(parts[0] || "STAF " + (index + 1)),
+        role: normalizeRole(parts[1] || "LAIN"),
+        baseShift: normalizeShift(parts[2] || "PAGI"),
+        monthStartShift: null,
+        changeDay: null,
+        changeDirection: null,
+        offDays: [],
+        leaveRules: [],
+        manualShiftRules: []
+      };
+    });
+  }
+
+  function parseLeaveRules() {
+    const raw = document.getElementById("leaveData").value;
+    return raw.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+      const parts = line.split("|").map(x => x.trim());
+      return {
+        clean: cleanName(parts[0] || ""),
+        name: parts[0] || "",
+        start: parseInt(parts[1], 10),
+        end: parseInt(parts[2], 10),
+        note: parts[3] || "CUTI"
+      };
+    }).filter(r => r.clean && !isNaN(r.start) && !isNaN(r.end));
+  }
+
+  function parseOffRequestRules() {
+    const raw = document.getElementById("offRequestData") ? document.getElementById("offRequestData").value : "";
+    return raw.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+      const parts = line.split("|").map(x => x.trim());
+      return {
+        clean: cleanName(parts[0] || ""),
+        name: parts[0] || "",
+        day: parseInt(parts[1], 10),
+        note: parts[2] || "REQUEST OFF"
+      };
+    }).filter(r => r.clean && !isNaN(r.day));
+  }
+
+  function parseManualShiftRules() {
+    const raw = document.getElementById("manualShiftData") ? document.getElementById("manualShiftData").value : "";
+    return raw.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+      const parts = line.split("|").map(x => x.trim());
+      return {
+        clean: cleanName(parts[0] || ""),
+        name: parts[0] || "",
+        start: parseInt(parts[1], 10),
+        end: parseInt(parts[2], 10),
+        shift: normalizeShift(parts[3] || "PAGI"),
+        note: parts[4] || "SHIFT MANUAL"
+      };
+    }).filter(r => r.clean && !isNaN(r.start) && !isNaN(r.end));
+  }
+
+  function applyManualShiftRules(staff, manualRules, days, warnings) {
+    const byName = new Map();
+    staff.forEach(s => byName.set(s.clean, s));
+
+    manualRules.forEach(rule => {
+      const s = byName.get(rule.clean);
+      if (!s) {
+        warnings.push("Shift manual nama tidak ditemukan: " + rule.name);
+        return;
+      }
+
+      let start = Math.max(1, Math.min(days, rule.start));
+      let end = Math.max(1, Math.min(days, rule.end));
+
+      if (end < start) {
+        const temp = start;
+        start = end;
+        end = temp;
+      }
+
+      s.manualShiftRules.push({
+        start: start,
+        end: end,
+        shift: rule.shift,
+        note: rule.note || "SHIFT MANUAL"
+      });
+    });
+  }
+
+  function applyLeaveRules(staff, leaveRules, days) {
+    const byName = new Map();
+    staff.forEach(s => byName.set(s.clean, s));
+    leaveRules.forEach(rule => {
+      const s = byName.get(rule.clean);
+      if (!s) return;
+      let start = Math.max(1, Math.min(days, rule.start));
+      let end = Math.max(1, Math.min(days, rule.end));
+      if (end < start) { const temp = start; start = end; end = temp; }
+      s.leaveRules.push({ start, end, note: rule.note || "CUTI" });
+    });
+  }
+
+  function isOnLeave(staffMember, day) {
+    return staffMember.leaveRules.some(rule => day >= rule.start && day <= rule.end);
+  }
+
+  function setChange(staffMap, nameA, nameB, preferredDay, days, warnings) {
+    const a = staffMap.get(cleanName(nameA));
+    const b = staffMap.get(cleanName(nameB));
+    if (!a || !b) { warnings.push("Data change tidak lengkap: " + nameA + " / " + nameB); return; }
+
+    const day = findSafeChangeDay(preferredDay, days, [a, b]);
+    const shiftA = a.monthStartShift || a.baseShift;
+    const shiftB = b.monthStartShift || b.baseShift;
+
+    if (shiftA === "PAGI" && shiftB === "MALAM") {
+      a.changeDay = day; a.changeDirection = "P2M";
+      b.changeDay = day; b.changeDirection = "M2P";
+    } else if (shiftA === "MALAM" && shiftB === "PAGI") {
+      a.changeDay = day; a.changeDirection = "M2P";
+      b.changeDay = day; b.changeDirection = "P2M";
+    } else {
+      warnings.push("Pasangan change tidak seimbang: " + a.name + " (" + shiftA + ") / " + b.name + " (" + shiftB + "). Sistem tidak memaksa change agar shift tidak tabrakan.");
+      return;
+    }
+
+    if (day !== preferredDay) warnings.push("Change " + a.name + " / " + b.name + " digeser ke tanggal " + day + " karena bentrok cuti / akhir bulan.");
+  }
+
+  function findSafeChangeDay(preferredDay, days, staffMembers) {
+    for (let offset = 0; offset < days - 1; offset++) {
+      const day = 1 + ((preferredDay - 1 + offset) % (days - 1));
+      const safe = staffMembers.every(s => !isOnLeave(s, day));
+      if (safe) return day;
+    }
+    return preferredDay === days ? 1 : preferredDay;
+  }
+
+  function scheduleCriticalChange(staff, days, startDay, warnings) {
+    const map = new Map();
+    staff.forEach(s => map.set(s.clean, s));
+    const plans = [
+      { pagi: "FERY ISNAN PANE", malam: "BINSAR RIZKY SYABAN", offset: 0 },
+      { pagi: "MUHAMMAD FADLY JULIANSYAH", malam: "TYPE SULTAN LUBIS", offset: 1 },
+      { pagi: "APRINDA HAMID MULYADI", malam: "DAL TRIONO", offset: 2 },
+      { pagi: "FERDIANSYAH HIDAYAD", malam: "KELVIN", offset: 3 }
+    ];
+    plans.forEach(plan => setChange(map, plan.pagi, plan.malam, safeDayFromOffset(startDay, plan.offset, days), days, warnings));
+  }
+
+  function scheduleCsChatKasirChange(staff, days, startDay, warnings) {
+    function scheduleRoleRolling(roleName, startOffset) {
+      const group = staff.filter(s => s.role === roleName);
+      const pagiList = group.filter(s => (s.monthStartShift || s.baseShift) === "PAGI");
+      const malamList = group.filter(s => (s.monthStartShift || s.baseShift) === "MALAM");
+      if (pagiList.length !== malamList.length) {
+        warnings.push(roleDisplay[roleName] + " jumlahnya ganjil / tidak seimbang. PAGI: " + pagiList.length + ", MALAM: " + malamList.length + ". Maka ada cadangan agar jobdesk tetap stabil.");
+      }
+      const totalPair = Math.min(pagiList.length, malamList.length);
+      for (let i = 0; i < totalPair; i++) {
+        const preferredDay = safeDayFromOffset(startDay, startOffset + i * 2, days);
+        const day = findSafeChangeDay(preferredDay, days, [pagiList[i], malamList[i]]);
+        pagiList[i].changeDay = day; pagiList[i].changeDirection = "P2M";
+        malamList[i].changeDay = day; malamList[i].changeDirection = "M2P";
+        if (day !== preferredDay) warnings.push("Change " + pagiList[i].name + " / " + malamList[i].name + " digeser ke tanggal " + day + " karena bentrok cuti / akhir bulan.");
+      }
+    }
+    scheduleRoleRolling("CS_CHAT", 4);
+    scheduleRoleRolling("KASIR", 5);
+  }
+
+  function getManualShiftOnDay(staffMember, day) {
+    const rule = staffMember.manualShiftRules.find(rule => day >= rule.start && day <= rule.end);
+    return rule ? rule.shift : null;
+  }
+
+  function normalShiftOnDay(staffMember, day) {
+    const startShift = staffMember.monthStartShift || staffMember.baseShift;
+    if (!staffMember.changeDay) return startShift;
+    if (day > staffMember.changeDay) return invertShift(startShift);
+    return startShift;
+  }
+  function isNearChangeDay(staffMember, day) { if (!staffMember.changeDay) return false; return Math.abs(day - staffMember.changeDay) <= 1; }
+
+  function scheduleOffDays(staff, days, warnings, offRequests) {
+    const dayInfo = {};
+    for (let day = 1; day <= days; day++) dayInfo[day] = { count: 0, combos: new Set(), shiftCounts: { PAGI: 0, MALAM: 0 }, roleCounts: {} };
+    function validOffDay(staffMember, day, maxPerDay) {
+      if (day === days) return false;
+      if (isOnLeave(staffMember, day)) return false;
+      if (getManualShiftOnDay(staffMember, day)) return false;
+      if (isNearChangeDay(staffMember, day)) return false;
+      if (staffMember.offDays.some(oldDay => Math.abs(day - oldDay) < 5)) return false;
+      const shift = normalShiftOnDay(staffMember, day);
+      const combo = staffMember.role + "|" + shift;
+      const info = dayInfo[day];
+      if (info.combos.has(combo)) return false;
+      if (info.count >= maxPerDay) return false;
+      if (!info.roleCounts[staffMember.role]) info.roleCounts[staffMember.role] = 0;
+      if ((staffMember.role === "CS_LINE" || staffMember.role === "KAPTEN") && info.roleCounts[staffMember.role] >= 1) return false;
+      if (info.shiftCounts[shift] >= 2) return false;
+      return true;
+    }
+    function addOffDay(staffMember, day) {
+      const shift = normalShiftOnDay(staffMember, day);
+      const combo = staffMember.role + "|" + shift;
+      const info = dayInfo[day];
+      staffMember.offDays.push(day);
+      info.count++; info.combos.add(combo); info.shiftCounts[shift]++;
+      if (!info.roleCounts[staffMember.role]) info.roleCounts[staffMember.role] = 0;
+      info.roleCounts[staffMember.role]++;
+    }
+
+    function findNearestSafeOffDay(staffMember, requestedDay) {
+      const start = Math.max(1, Math.min(days - 1, requestedDay));
+      if (validOffDay(staffMember, start, 4)) return start;
+      for (let offset = 1; offset < days; offset++) {
+        const forward = start + offset;
+        const backward = start - offset;
+        if (forward < days && validOffDay(staffMember, forward, 4)) return forward;
+        if (backward >= 1 && validOffDay(staffMember, backward, 4)) return backward;
+      }
+      return null;
+    }
+
+    const map = new Map();
+    staff.forEach(s => map.set(s.clean, s));
+    (offRequests || []).forEach(rule => {
+      const staffMember = map.get(rule.clean);
+      if (!staffMember) {
+        warnings.push("Request OFF nama tidak ditemukan: " + rule.name);
+        return;
+      }
+      if (staffMember.offDays.length >= 2) {
+        warnings.push("Request OFF " + staffMember.name + " tidak dipakai karena jatah OFF sudah 2x.");
+        return;
+      }
+      const requestedDay = Math.max(1, Math.min(days - 1, rule.day));
+      const safeDay = findNearestSafeOffDay(staffMember, requestedDay);
+      if (safeDay === null) {
+        warnings.push("Request OFF " + staffMember.name + " tanggal " + requestedDay + " tidak bisa dipasang karena bentrok aturan operasional.");
+        return;
+      }
+      addOffDay(staffMember, safeDay);
+      if (safeDay !== requestedDay) {
+        warnings.push("Request OFF " + staffMember.name + " dari tanggal " + requestedDay + " digeser ke tanggal " + safeDay + " agar tidak bentrok shift/cuti/change.");
+      }
+    });
+
+    for (let pass = 0; pass < 2; pass++) {
+      staff.forEach((staffMember, index) => {
+        const preferredDay = 1 + ((index * 7 + pass * 16) % (days - 1));
+        let bestDay = null, bestScore = 999999;
+        for (let maxPerDay of [2, 3, 4]) {
+          for (let day = 1; day < days; day++) {
+            if (!validOffDay(staffMember, day, maxPerDay)) continue;
+            const shift = normalShiftOnDay(staffMember, day);
+            const info = dayInfo[day];
+            const afterPagi = info.shiftCounts.PAGI + (shift === "PAGI" ? 1 : 0);
+            const afterMalam = info.shiftCounts.MALAM + (shift === "MALAM" ? 1 : 0);
+            let distance = Math.abs(day - preferredDay);
+            distance = Math.min(distance, days - distance);
+            const roleCount = info.roleCounts[staffMember.role] || 0;
+            const score = info.count * 100 + Math.abs(afterPagi - afterMalam) * 40 + roleCount * 15 + distance;
+            if (score < bestScore) { bestScore = score; bestDay = day; }
+          }
+          if (bestDay !== null) break;
+        }
+        if (bestDay !== null) addOffDay(staffMember, bestDay);
+        else warnings.push("OFF FULL belum dapat untuk " + staffMember.name + " jatah ke-" + (pass + 1));
+      });
+    }
+  }
+
+  function getStatus(staffMember, day) {
+    if (isOnLeave(staffMember, day)) return "CUTI";
+    if (staffMember.offDays.includes(day)) return "OFF FULL";
+    const manualShift = getManualShiftOnDay(staffMember, day);
+    if (manualShift) return manualShift;
+    if (staffMember.changeDay === day) {
+      if (staffMember.changeDirection === "P2M") return "CHANGE MALAM";
+      if (staffMember.changeDirection === "M2P") return "OFF CHANGE PAGI";
+    }
+    return normalShiftOnDay(staffMember, day);
+  }
+  function statusClass(status) { return { "PAGI":"PAGI", "MALAM":"MALAM", "OFF FULL":"OFFFULL", "CHANGE MALAM":"CHANGEMALAM", "OFF CHANGE PAGI":"OFFCHANGEPAGI", "CUTI":"CUTI" }[status] || ""; }
+  function listHtml(names) { if (!names.length) return '<li>-</li>'; return names.map(name => '<li>' + escapeHtml(name) + '</li>').join(""); }
+
+  function buildTable(staff, days, month, year, selectedDay, roleFilter) {
+    const table = document.getElementById("shiftTable");
+    const roleOrder = ["CS_LINE", "CS_CHAT", "KAPTEN", "KASIR", "LAIN"];
+    let html = '<thead><tr><th class="topTitle roleCol"></th><th class="topTitle nameCol">NAMA STAF</th><th class="topTitle" colspan="' + days + '">TANGGAL</th></tr><tr><th class="roleCol"></th><th class="nameCol"></th>';
+    for (let day = 1; day <= days; day++) html += '<th class="' + (day === selectedDay ? 'dateCol selectedHead' : 'dateCol') + '">' + day + '-' + monthShort[month - 1] + '-' + year + '</th>';
+    html += '</tr></thead><tbody>';
+    roleOrder.forEach(role => {
+      if (roleFilter !== "ALL" && role !== roleFilter) return;
+      const group = staff.filter(s => s.role === role);
+      if (!group.length) return;
+      html += '<tr class="groupRow"><td colspan="' + (days + 2) + '">' + escapeHtml(roleDisplay[role] || role) + '</td></tr>';
+      group.forEach(s => {
+        html += '<tr><td class="roleCol">' + escapeHtml(roleDisplay[s.role] || s.role) + '</td><td class="nameCol">' + escapeHtml(s.name) + '</td>';
+        for (let day = 1; day <= days; day++) {
+          const status = getStatus(s, day);
+          const classes = ["cell", statusClass(status)];
+          if (day === selectedDay) classes.push("selectedCol");
+          html += '<td class="' + classes.join(" ") + '" title="' + escapeHtml(status) + '">' + escapeHtml(statusAbbr[status] || status) + '</td>';
+        }
+        html += '</tr>';
+      });
+    });
+    html += '</tbody>';
+    table.innerHTML = html;
+  }
+
+  function buildLeftPanel(staff, selectedDay, month, year) {
+    const next = getNextDate(selectedDay, month, year);
+    const pagiKeMalam = [], malamKePagi = [], offFull = [], cuti = [];
+    let pagiCount = 0, malamCount = 0, changeMalamCount = 0, offChangePagiCount = 0, activeCount = 0, cutiCount = 0;
+    staff.forEach(s => {
+      const status = getStatus(s, selectedDay);
+      if (status === "PAGI") { pagiCount++; activeCount++; }
+      if (status === "MALAM") { malamCount++; activeCount++; }
+      if (status === "CHANGE MALAM") { changeMalamCount++; activeCount++; pagiKeMalam.push(s.name); }
+      if (status === "OFF CHANGE PAGI") { offChangePagiCount++; malamKePagi.push(s.name); }
+      if (status === "OFF FULL") offFull.push(s.name);
+      if (status === "CUTI") { cutiCount++; cuti.push(s.name); }
+    });
+    document.getElementById("leftDateTitle").textContent = selectedDay + "\n" + monthShort[month - 1] + "\n" + year;
+    document.getElementById("announceMainTitle").textContent = "SHIFT TANGGAL " + formatFullDate(selectedDay, month, year).toUpperCase();
+    document.getElementById("labelMalamPagi").textContent = "MALAM OFF KE PAGI TANGGAL " + formatFullDate(next.day, next.month, next.year).toUpperCase();
+    document.getElementById("labelOffFull").textContent = "OFF FULL TANGGAL " + formatFullDate(selectedDay, month, year).toUpperCase() + " | MASUK TANGGAL " + formatFullDate(next.day, next.month, next.year).toUpperCase();
+    document.getElementById("labelCuti").textContent = "CUTI / TIDAK MASUK TANGGAL " + formatFullDate(selectedDay, month, year).toUpperCase();
+    document.getElementById("listPagiMalam").innerHTML = listHtml(pagiKeMalam);
+    document.getElementById("listMalamPagi").innerHTML = listHtml(malamKePagi);
+    document.getElementById("listOffFull").innerHTML = listHtml(offFull);
+    document.getElementById("listCuti").innerHTML = listHtml(cuti);
+    document.getElementById("sumTotal").textContent = staff.length;
+    document.getElementById("sumAktif").textContent = activeCount;
+    document.getElementById("sumPagi").textContent = pagiCount;
+    document.getElementById("sumMalam").textContent = malamCount;
+    document.getElementById("sumChangeM").textContent = changeMalamCount;
+    document.getElementById("sumOffChangeP").textContent = offChangePagiCount;
+    document.getElementById("sumOffFull").textContent = offFull.length;
+    document.getElementById("sumCuti").textContent = cutiCount;
+    const waText = `📌 SHIFT TANGGAL ${formatFullDate(selectedDay, month, year).toUpperCase()}\n\n🔁 PAGI KE MALAM\n${pagiKeMalam.length ? pagiKeMalam.map(n => "- " + n).join("\n") : "-"}\n\n🌙 MALAM OFF KE PAGI TANGGAL ${formatFullDate(next.day, next.month, next.year).toUpperCase()}\n${malamKePagi.length ? malamKePagi.map(n => "- " + n).join("\n") : "-"}\n\n🔴 OFF FULL TANGGAL ${formatFullDate(selectedDay, month, year).toUpperCase()}\nMASUK TANGGAL ${formatFullDate(next.day, next.month, next.year).toUpperCase()}\n${offFull.length ? offFull.map(n => "- " + n).join("\n") : "-"}\n\n🟡 CUTI / TIDAK MASUK\n${cuti.length ? cuti.map(n => "- " + n).join("\n") : "-"}\n\n✅ SHIFT PAGI : ${pagiCount} orang\n🌙 SHIFT MALAM : ${malamCount} orang\n🟢 CHANGE MALAM : ${changeMalamCount} orang\n🟣 OFF CHANGE PAGI : ${offChangePagiCount} orang\n🔴 OFF FULL : ${offFull.length} orang\n🟡 CUTI : ${cutiCount} orang\n👥 TOTAL AKTIF : ${activeCount} orang`;
+    document.getElementById("copyHolder").dataset.copyText = waText;
+  }
+
+  function buildRuleStatus(staff, warnings, days) {
+    const roleCounts = {}, shiftCounts = { PAGI: 0, MALAM: 0 };
+    staff.forEach(s => { roleCounts[s.role] = (roleCounts[s.role] || 0) + 1; shiftCounts[s.monthStartShift || s.baseShift]++; });
+    const offBad = staff.filter(s => s.offDays.length !== 2);
+    const changeBad = staff.filter(s => !s.changeDay && s.manualShiftRules.length === 0);
+    const cutiStaf = staff.filter(s => s.leaveRules.length > 0);
+    const offRequests = parseOffRequestRules();
+    const manualShiftRules = parseManualShiftRules();
+    if (offBad.length) warnings.push("Ada staf yang OFF FULL belum 2x: " + offBad.map(s => s.name).join(", "));
+    if (changeBad.length) warnings.push("Ada staf yang belum dapat change shift karena jumlah role ganjil / cuti panjang: " + changeBad.map(s => s.name).join(", "));
+    const lastDayBad = staff.filter(s => { const status = getStatus(s, days); return status === "OFF FULL" || status === "CHANGE MALAM" || status === "OFF CHANGE PAGI"; });
+    if (lastDayBad.length) warnings.push("Tanggal akhir bulan masih ada off/change: " + lastDayBad.map(s => s.name).join(", "));
+    const info = `CEK ATURAN:\nTotal staf: ${staff.length} orang\n\nCS LINE: ${roleCounts.CS_LINE || 0} orang\nCS CHAT: ${roleCounts.CS_CHAT || 0} orang\nKAPTEN: ${roleCounts.KAPTEN || 0} orang\nKASIR: ${roleCounts.KASIR || 0} orang\n\nShift tanggal 1 PAGI: ${shiftCounts.PAGI} orang\nShift tanggal 1 MALAM: ${shiftCounts.MALAM} orang\nStaf sedang ada setting cuti: ${cutiStaf.length} orang\nRequest OFF manual: ${offRequests.length} request\nShift manual per orang: ${manualShiftRules.length} setting\n\nAturan aktif:\n- Tombol tambah staf otomatis menambah ke data staf.\n- Tombol cuti otomatis ubah status menjadi CUTI.\n- Tombol request OFF membuat staf bisa ambil OFF FULL pada tanggal pilihan.\n- Tombol shift manual bisa mengatur PAGI/MALAM per orang tanpa harus setting change berpasangan.\n- Shift manual akan override jadwal otomatis pada tanggal yang dipilih.\n- Request OFF dihitung sebagai jatah OFF FULL bulanan.\n- Staf CUTI tidak dipilih untuk OFF FULL di tanggal cuti.\n- Change yang bentrok cuti otomatis digeser.\n- Carry-over shift antar bulan aktif.\n- Jika bulan lalu setelah change staf menjadi MALAM, tanggal 1 bulan ini tetap MALAM.\n- Tanggal terakhir bulan tidak boleh ada OFF FULL / CHANGE.\n- CS CHAT rolling sesama CS CHAT.\n- KASIR rolling sesama KASIR.`;
+    const box = document.getElementById("ruleStatus");
+    if (warnings.length) { box.className = "warningBox"; box.textContent = info + "\n\nPERINGATAN:\n- " + warnings.join("\n- "); }
+    else { box.className = "okBox"; box.textContent = info + "\n\nStatus: aman."; }
+  }
+
+  function updateStaffNameList(staff) {
+    const dl = document.getElementById("staffNameList");
+    dl.innerHTML = staff.map(s => '<option value="' + escapeHtml(s.name) + '"></option>').join("");
+  }
+
+  window.addNewStaff = function () {
+    const name = cleanName(document.getElementById("newStaffName").value);
+    const role = document.getElementById("newStaffRole").value;
+    const shift = document.getElementById("newStaffShift").value;
+    if (!name) { alert("Nama staf belum diisi."); return; }
+    const staff = parseStaff();
+    if (staff.some(s => s.clean === name)) { alert("Nama staf sudah ada di data."); return; }
+    const textarea = document.getElementById("staffData");
+    textarea.value = textarea.value.trim() + "\n" + name + " | " + role + " | " + shift;
+    document.getElementById("newStaffName").value = "";
+    generateLuxuryShiftDashboard();
+    alert("Staf baru berhasil ditambahkan.");
+  };
+
+  window.removeStaffByName = function () {
+    const name = cleanName(document.getElementById("newStaffName").value || document.getElementById("leaveStaffName").value);
+    if (!name) { alert("Isi nama staf yang mau dihapus di kolom Nama Staf Baru / Nama Staf Cuti."); return; }
+    const lines = document.getElementById("staffData").value.split("\n");
+    const filtered = lines.filter(line => cleanName((line.split("|")[0] || "")) !== name);
+    if (filtered.length === lines.length) { alert("Nama tidak ditemukan."); return; }
+    document.getElementById("staffData").value = filtered.join("\n").trim();
+    generateLuxuryShiftDashboard();
+    alert("Staf berhasil dihapus dari data.");
+  };
+
+  window.addLeaveRule = function () {
+    const name = cleanName(document.getElementById("leaveStaffName").value);
+    let start = parseInt(document.getElementById("leaveStartDay").value, 10);
+    let end = parseInt(document.getElementById("leaveEndDay").value, 10);
+    const note = document.getElementById("leaveNote").value.trim() || "CUTI";
+    if (!name || isNaN(start) || isNaN(end)) { alert("Nama dan tanggal cuti wajib diisi."); return; }
+    const staff = parseStaff();
+    if (!staff.some(s => s.clean === name)) { alert("Nama staf tidak ditemukan di data staf."); return; }
+    const textarea = document.getElementById("leaveData");
+    textarea.value = (textarea.value.trim() ? textarea.value.trim() + "\n" : "") + name + " | " + start + " | " + end + " | " + note;
+    document.getElementById("leaveStaffName").value = "";
+    document.getElementById("leaveNote").value = "";
+    generateLuxuryShiftDashboard();
+    alert("Cuti berhasil ditambahkan.");
+  };
+
+  window.addManualShiftRule = function () {
+    const name = cleanName(document.getElementById("manualShiftName").value);
+    let start = parseInt(document.getElementById("manualShiftStartDay").value, 10);
+    let end = parseInt(document.getElementById("manualShiftEndDay").value, 10);
+    const shift = document.getElementById("manualShiftValue").value;
+    const note = document.getElementById("manualShiftNote").value.trim() || "SHIFT MANUAL";
+
+    if (!name || isNaN(start) || isNaN(end)) {
+      alert("Isi nama staf, tanggal mulai, tanggal selesai, dan shift manual.");
+      return;
+    }
+
+    const staff = parseStaff();
+    if (!staff.some(s => s.clean === name)) {
+      alert("Nama staf tidak ditemukan di data staf.");
+      return;
+    }
+
+    const textarea = document.getElementById("manualShiftData");
+    textarea.value = (textarea.value.trim() ? textarea.value.trim() + "\n" : "") + name + " | " + start + " | " + end + " | " + shift + " | " + note;
+
+    document.getElementById("manualShiftName").value = "";
+    document.getElementById("manualShiftNote").value = "";
+
+    generateLuxuryShiftDashboard();
+    alert("Shift manual berhasil ditambahkan.");
+  };
+
+  window.clearManualShiftRules = function () {
+    if (!confirm("Hapus semua data shift manual per orang?")) return;
+    document.getElementById("manualShiftData").value = "";
+    generateLuxuryShiftDashboard();
+  };
+
+  window.addOffRequestRule = function () {
+    const name = cleanName(document.getElementById("offRequestName").value);
+    const day = parseInt(document.getElementById("offRequestDay").value, 10);
+    const note = document.getElementById("offRequestNote").value.trim() || "REQUEST OFF";
+
+    if (!name || isNaN(day)) {
+      alert("Isi nama staf dan tanggal OFF yang ingin diambil.");
+      return;
+    }
+
+    const staff = parseStaff();
+    if (!staff.some(s => s.clean === name)) {
+      alert("Nama staf tidak ditemukan di data staf.");
+      return;
+    }
+
+    const textarea = document.getElementById("offRequestData");
+    textarea.value = (textarea.value.trim() ? textarea.value.trim() + "\n" : "") + name + " | " + day + " | " + note;
+
+    document.getElementById("offRequestName").value = "";
+    document.getElementById("offRequestNote").value = "";
+
+    generateLuxuryShiftDashboard();
+    alert("Request OFF berhasil ditambahkan.");
+  };
+
+  window.clearOffRequestRules = function () {
+    if (!confirm("Hapus semua request OFF?")) return;
+    document.getElementById("offRequestData").value = "";
+    generateLuxuryShiftDashboard();
+  };
+
+  window.clearLeaveRules = function () {
+    if (!confirm("Hapus semua data cuti?")) return;
+    document.getElementById("leaveData").value = "";
+    generateLuxuryShiftDashboard();
+  };
+
+  window.generateLuxuryShiftDashboard = function () {
+    const warnings = [];
+    const month = parseInt(document.getElementById("sdMonth").value, 10);
+    const year = parseInt(document.getElementById("sdYear").value, 10);
+    const days = daysInMonth(year, month);
+    const baseMonth = parseInt(document.getElementById("sdBaseMonth").value, 10);
+    const baseYear = parseInt(document.getElementById("sdBaseYear").value, 10);
+    let selectedDay = parseInt(document.getElementById("sdSelectedDay").value, 10);
+    let startDay = parseInt(document.getElementById("sdStartDay").value, 10);
+    const roleFilter = document.getElementById("sdRoleFilter").value;
+    if (selectedDay < 1) selectedDay = 1;
+    if (selectedDay > days) selectedDay = days;
+    if (startDay < 1) startDay = 1;
+    if (startDay >= days) startDay = 14;
+    const staff = parseStaff();
+    applyLeaveRules(staff, parseLeaveRules(), days);
+    setMonthStartShifts(staff, month, year, baseMonth, baseYear, warnings);
+    applyManualShiftRules(staff, parseManualShiftRules(), days, warnings);
+    scheduleCriticalChange(staff, days, startDay, warnings);
+    scheduleCsChatKasirChange(staff, days, startDay, warnings);
+    scheduleOffDays(staff, days, warnings, parseOffRequestRules());
+    buildTable(staff, days, month, year, selectedDay, roleFilter);
+    buildLeftPanel(staff, selectedDay, month, year);
+    buildRuleStatus(staff, warnings, days);
+    updateStaffNameList(staff);
+    saveDashboardData();
+  };
+
+  window.copyLeftShiftText = function () {
+    const text = document.getElementById("copyHolder").dataset.copyText || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => alert("Format WA berhasil disalin."));
+    else {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("Format WA berhasil disalin.");
+    }
+  };
+
+  document.getElementById("sdRoleFilter").addEventListener("change", function () { window.generateLuxuryShiftDashboard(); });
+  window.generateLuxuryShiftDashboard();
+})();
+</script>
